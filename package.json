@@ -1,11 +1,11 @@
 {
   "name": "@0xhayd3n/cpanel-mcp-server",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "A comprehensive MCP server for cPanel hosting management — DNS, email, databases, domains, SSL, PHP, cron, security, metrics, backups, and more (164 tools).",
   "main": "build/index.js",
   "type": "module",
   "bin": {
-    "cpanel-mcp-server": "./build/index.js"
+    "cpanel-mcp-server": "build/index.js"
   },
   "files": [
     "build",
@@ -28,7 +28,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/0xHayd3n/cPanel-MCP-Server"
+    "url": "git+https://github.com/0xHayd3n/cPanel-MCP-Server.git"
   },
   "homepage": "https://github.com/0xHayd3n/cPanel-MCP-Server#readme",
   "bugs": {
