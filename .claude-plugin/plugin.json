@@ -1,0 +1,16 @@
+{
+  "name": "cpanel-mcp",
+  "version": "2.0.0",
+  "description": "Manage cPanel hosting accounts (DNS, DNSSEC, email, MySQL/PostgreSQL, SSL, WAF, backups, Git & apps) through 164 MCP tools.",
+  "mcpServers": {
+    "cpanel": {
+      "command": "npx",
+      "args": ["-y", "@0xhayd3n/cpanel-mcp-server"],
+      "env": {
+        "CPANEL_USERNAME": "${CPANEL_USERNAME}",
+        "CPANEL_API_TOKEN": "${CPANEL_API_TOKEN}",
+        "CPANEL_SERVER_URL": "${CPANEL_SERVER_URL}"
+      }
+    }
+  }
+}

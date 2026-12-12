@@ -1,0 +1,17 @@
+{
+  "name": "cpanel-mcp-plugins",
+  "version": "2.0.0",
+  "description": "Official Claude Code plugin marketplace for cPanel MCP Server (164 cPanel UAPI/API2 tools).",
+  "repository": "https://github.com/0xHayd3n/cPanel-MCP-Server",
+  "owner": {
+    "name": "Hayden Seymour",
+    "email": "contact@haydenseymour.com"
+  },
+  "plugins": [
+    {
+      "name": "cpanel-mcp",
+      "source": "./",
+      "description": "Natural-language cPanel hosting management — DNS, email, databases, SSL/AutoSSL, ModSecurity WAF, backups, and app deployment."
+    }
+  ]
+}

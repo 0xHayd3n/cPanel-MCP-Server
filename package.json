@@ -1,21 +1,38 @@
 {
-  "name": "cpanel-mcp-server",
+  "name": "@0xhayd3n/cpanel-mcp-server",
   "version": "2.0.0",
-  "description": "A comprehensive MCP server for cPanel hosting management — DNS, email, databases, domains, SSL, PHP, cron, security, metrics, backups, and more.",
+  "description": "A comprehensive MCP server for cPanel hosting management — DNS, email, databases, domains, SSL, PHP, cron, security, metrics, backups, and more (164 tools).",
   "main": "build/index.js",
   "type": "module",
   "bin": {
     "cpanel-mcp-server": "./build/index.js"
   },
+  "files": [
+    "build",
+    "README.md",
+    "LICENSE",
+    ".claude-plugin"
+  ],
   "scripts": {
     "build": "tsc",
     "test": "npm run build && node --test test/security-regression.test.mjs",
     "start": "node build/index.js",
-    "dev": "tsc --watch"
+    "dev": "tsc --watch",
+    "prepublishOnly": "npm test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "repository": {
     "type": "git",
     "url": "https://github.com/0xHayd3n/cPanel-MCP-Server"
+  },
+  "homepage": "https://github.com/0xHayd3n/cPanel-MCP-Server#readme",
+  "bugs": {
+    "url": "https://github.com/0xHayd3n/cPanel-MCP-Server/issues"
   },
   "keywords": [
     "mcp",
@@ -23,10 +40,12 @@
     "hosting",
     "model-context-protocol",
     "ai",
-    "web-hosting"
+    "web-hosting",
+    "claude-code",
+    "devops"
   ],
-  "author": "",
-  "license": "ISC",
+  "author": "Hayden Seymour <contact@haydenseymour.com>",
+  "license": "MIT",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.29.0",
     "zod": "^4.3.6"

@@ -1,6 +1,10 @@
 # cPanel MCP Server
 
-A comprehensive Model Context Protocol (MCP) server for managing cPanel hosting accounts through AI assistants. Connects directly to cPanel's UAPI and API2, enabling natural language management of web hosting — DNS, DNSSEC, email (with DKIM/SPF), databases, domains, SSL/AutoSSL, PHP, cron jobs, security (WAF, IP blocker, virus scanner, 2FA), Git deployment, Node.js/Python apps, and more.
+[![GitHub Repo stars](https://img.shields.io/github/stars/0xHayd3n/cPanel-MCP-Server?style=flat)](https://github.com/0xHayd3n/cPanel-MCP-Server/stargazers)
+[![Node](https://img.shields.io/badge/node-%E2%89%A5%2018-brightgreen)](package.json)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+A comprehensive Model Context Protocol (MCP) server for managing cPanel hosting accounts through AI assistants. Connects directly to cPanel's UAPI and API2, enabling natural language management of web hosting — DNS, DNSSEC, email (with DKIM/SPF), databases, domains, SSL/AutoSSL, PHP, cron jobs, security (WAF, IP blocker, virus scanner, 2FA), Git deployment, Node.js/Python apps, and more (**164 tools**).
 
 ## Features
 
@@ -124,16 +128,41 @@ A comprehensive Model Context Protocol (MCP) server for managing cPanel hosting 
 - Node.js 18+
 - A cPanel account with API token access
 
-### Build
+### Option 1: Claude Code Plugin (Marketplace)
+
+```text
+/plugin marketplace add 0xHayd3n/cPanel-MCP-Server
+```
+Then install the `cpanel-mcp` plugin and export `CPANEL_USERNAME`, `CPANEL_API_TOKEN`, and `CPANEL_SERVER_URL` in your environment.
+
+### Option 2: Run via `npx` (once published as `@0xhayd3n/cpanel-mcp-server`)
+
+```json
+{
+  "mcpServers": {
+    "cpanel": {
+      "command": "npx",
+      "args": ["-y", "@0xhayd3n/cpanel-mcp-server"],
+      "env": {
+        "CPANEL_USERNAME": "your_cpanel_username",
+        "CPANEL_API_TOKEN": "your_cpanel_api_token",
+        "CPANEL_SERVER_URL": "https://your-domain.com:2083"
+      }
+    }
+  }
+}
+```
+
+### Option 3: Build from Source
 
 ```bash
+git clone https://github.com/0xHayd3n/cPanel-MCP-Server.git
+cd cPanel-MCP-Server
 npm install
 npm run build
 ```
 
-### Configure
-
-Add the following to your MCP settings configuration (e.g., `claude_desktop_config.json`, `cline_mcp_settings.json`, or your IDE's MCP config):
+Then configure your MCP client (`claude_desktop_config.json`, `cline_mcp_settings.json`, Cursor, or VS Code):
 
 ```json
 {
